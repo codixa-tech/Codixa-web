@@ -1,0 +1,10 @@
+{% autoescape off %}{{ title }}
+
+{% for k, v in rows %}{{ k }}: {{ v }}
+{% endfor %}{% if note %}
+{{ note }}
+{% endif %}
+{{ button }}: {{ url }}
+{% if foot %}
+{{ foot }}
+{% endif %}{% endautoescape %}

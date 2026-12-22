@@ -1,0 +1,70 @@
+/* Support tickets */
+.tk.is-late {
+  border-color: #b91c1c;
+}
+.tk__priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-blue-600);
+}
+.tk__escalated {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.tk__subject {
+  margin-top: 0.85rem;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tk .msg__body {
+  overflow-wrap: anywhere;
+}
+.tk__clock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: 1rem 0 0;
+}
+.tk__due dt {
+  font-size: var(--fs-sm);
+  color: var(--c-slate-500);
+}
+.tk__due dd {
+  margin: 0;
+  font-weight: 600;
+}
+.tk__due.is-met dd {
+  color: #047857;
+}
+.tk__due.is-overdue dd,
+.tk__due.is-late dd {
+  color: #b91c1c;
+}
+.tk__holiday {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+.tk__holidays {
+  margin-top: 1rem;
+}
+.tk__holidays li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--line-light);
+}
+.tk__holidays .iconbtn {
+  margin-inline-start: auto;
+}
+@media (max-width: 640px) {
+  .tk__holiday {
+    grid-template-columns: 1fr;
+  }
+}

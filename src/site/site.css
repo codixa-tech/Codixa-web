@@ -54,20 +54,26 @@ html[lang='ar'] .h2 {
   backdrop-filter: saturate(140%) blur(10px);
   box-shadow: 0 1px 0 var(--line-dark);
 }
+/* A filter here would trap the fixed menu sheet inside the header's own height. */
+.nav.is-open {
+  background: var(--c-ink);
+  backdrop-filter: none;
+}
 .nav__bar {
   height: var(--nav-h);
-  display: flex;
+  /* Equal side columns keep the links in the true centre of the page in both directions. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
 }
 .nav__brand {
-  flex: none;
+  justify-self: start;
   border-radius: 6px;
 }
 .nav__links {
   display: flex;
   gap: 0.25rem;
-  margin-inline-start: auto;
 }
 .nav__links a {
   position: relative;
@@ -92,7 +98,30 @@ html[lang='ar'] .h2 {
   background: var(--c-cyan);
   transform: translateX(-50%) rotate(45deg);
 }
+.nav__support {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+.nav__support:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+.nav__support[aria-current] {
+  background: var(--c-blue);
+}
+.nav__sheet nav .nav__sheet-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .nav__end {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -127,10 +156,12 @@ html[lang='ar'] .nav__lang {
   position: fixed;
   inset: var(--nav-h) 0 0;
   background: var(--c-ink);
-  padding: 2rem var(--gutter);
+  padding: 1.25rem var(--gutter);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.25rem;
+  overflow-y: auto;
 }
 .nav__sheet[hidden] {
   display: none;
@@ -141,13 +172,14 @@ html[lang='ar'] .nav__lang {
 .nav__sheet nav a {
   font-size: var(--fs-2xl);
   font-weight: 700;
-  padding-block: 0.55rem;
+  padding-block: 0.3rem;
   border-bottom: 1px solid var(--line-dark);
   animation: sheet-in 0.45s var(--ease-out) both;
   animation-delay: calc(var(--i) * 0.04s);
 }
 .nav__sheet-cta {
   width: 100%;
+  flex: none;
 }
 html.menu-open {
   overflow: hidden;
@@ -1364,15 +1396,26 @@ html[lang='ar'] .pd__title {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav__links {
     display: none;
   }
-  .nav__end {
-    margin-inline-start: auto;
-  }
   .nav__burger {
     display: grid;
+  }
+}
+@media (max-width: 480px) {
+  .nav__bar {
+    gap: 0.5rem;
+  }
+  .nav__end {
+    gap: 0.25rem;
+  }
+}
+/* The smallest phones find support in the menu. */
+@media (max-width: 350px) {
+  .nav__support {
+    display: none;
   }
 }
 

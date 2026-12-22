@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../data/api.js';
+import { useFontsReady } from '../lib/useFontsReady.js';
 import Loader from '../components/Loader.jsx';
 import Nav from './Nav.jsx';
 import Hero from './Hero.jsx';
@@ -25,19 +26,11 @@ import './site.css';
 export default function SitePage({ lang = 'ar' }) {
   const { setLang } = useI18n();
   useEffect(() => setLang(lang), [lang, setLang]);
-  const [fontsReady, setFontsReady] = useState(false);
+  const fontsReady = useFontsReady();
   const [introDone, setIntroDone] = useState(false);
   const [project, setProject] = useState(null);
   const [kind, setKind] = useState('project');
   const [preset, setPreset] = useState(null);
-
-  useEffect(() => {
-    let done = false;
-    const finish = () => !done && ((done = true), setFontsReady(true));
-    (document.fonts?.ready || Promise.resolve()).then(finish);
-    const id = setTimeout(finish, 2500); // never block on a slow font
-    return () => clearTimeout(id);
-  }, []);
 
   const onLoaderDone = useCallback(() => setIntroDone(true), []);
 

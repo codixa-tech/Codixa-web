@@ -4,7 +4,7 @@
 import ar from '../i18n/ar.js';
 import en from '../i18n/en.js';
 import { PAGES, HOME_FAQ, FAQ_TITLE } from './pages.js';
-import { SERVICE_SLUGS, pathFor } from './config.js';
+import { SERVICE_SLUGS, SLA_SLUG, pathFor } from './config.js';
 import { SEED } from '../data/seed.js';
 
 const DICT = { ar, en };
@@ -26,7 +26,7 @@ function nav(lang, t) {
 
 function footer(lang, t) {
   const s = SEED.settings;
-  return `<footer class="ss-footer"><p>${esc(t.footer.tagline)}</p><p><a href="mailto:${esc(s.email)}">${esc(s.email)}</a> · <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a> · ${esc(s.address[lang])}</p><p>${esc(t.footer.partner)}: ${esc(s.partnerName)}</p><p>© Codixa</p></footer>`;
+  return `<footer class="ss-footer"><p>${esc(t.footer.tagline)}</p><p><a href="${pathFor(lang, SLA_SLUG)}">${esc(PAGES.sla[lang].crumb)}</a></p><p><a href="mailto:${esc(s.email)}">${esc(s.email)}</a> · <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a> · ${esc(s.address[lang])}</p><p>${esc(t.footer.partner)}: ${esc(s.partnerName)}</p><p>© Codixa</p></footer>`;
 }
 
 function faq(items, title) {
@@ -74,6 +74,30 @@ export function serviceShell(lang, slug) {
     `<nav aria-label="Services">${SERVICE_SLUGS.filter((s) => s !== slug)
       .map((s) => `<a href="${pathFor(lang, s)}">${esc(PAGES[s][lang].crumb)}</a>`)
       .join(' · ')}</nav>`,
+    '</main>',
+    footer(lang, t),
+  ].join('');
+}
+
+export function slaShell(lang) {
+  const t = DICT[lang];
+  const p = PAGES.sla[lang];
+  const { levels: l, clock, scope, plans, changes, hosting } = p;
+  const terms = (items) => items.map((x) => `<h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>`).join('');
+  return [
+    nav(lang, t),
+    '<main>',
+    `<nav aria-label="Breadcrumb"><a href="${pathFor(lang)}">Codixa</a> › <span>${esc(p.crumb)}</span></nav>`,
+    `<section><h1>${esc(p.h1)}</h1><p>${esc(p.lead)}</p></section>`,
+    `<section><h2>${esc(l.title)}</h2><p>${esc(l.text)}</p>${Object.values(l.rows)
+      .map((r) => `<h3>${esc(r.name)}: ${esc(r.when)}</h3>${list(r.cases, esc)}<p>${esc(l.cols.response)}: ${esc(r.response)}<br>${esc(l.cols.resolve)}: ${esc(r.resolve)}<br>${esc(l.cols.escalate)}: ${esc(r.escalate)}</p>`)
+      .join('')}</section>`,
+    `<section><h2>${esc(clock.title)}</h2>${terms(clock.items)}</section>`,
+    `<section><h2>${esc(scope.title)}</h2><h3>${esc(scope.inTitle)}</h3>${list(scope.in, esc)}<h3>${esc(scope.outTitle)}</h3>${list(scope.out, esc)}<p>${esc(scope.bug)}</p></section>`,
+    `<section><h2>${esc(plans.title)}</h2><p>${esc(plans.text)}</p>${list(plans.rows, (r) => `<strong>${esc(r.t)}</strong>: ${esc(r.v)}. ${esc(r.d)}`)}<p>${esc(plans.note)}</p></section>`,
+    `<section><h2>${esc(changes.title)}</h2><p>${esc(changes.text)}</p><ol>${changes.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></section>`,
+    `<section><h2>${esc(hosting.title)}</h2><p>${esc(hosting.text)}</p>${terms(hosting.items)}</section>`,
+    faq(p.faq, p.faqTitle),
     '</main>',
     footer(lang, t),
   ].join('');

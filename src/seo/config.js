@@ -19,6 +19,12 @@ export const DEFAULT_LANG = 'ar';
 /** Indexable landing pages besides the home page. Slug is shared by both languages. */
 export const SERVICE_SLUGS = ['software-development', 'erpnext', 'ibm-maximo', 'training'];
 
+/** Support tickets and the service level agreement. */
+export const SLA_SLUG = 'sla';
+
+/** Every indexable page except the store, in sitemap order ('' is home). */
+export const PAGE_SLUGS = ['', ...SERVICE_SLUGS, SLA_SLUG];
+
 export function pathFor(lang, slug = '') {
   const base = lang === 'en' ? '/en' : '';
   if (!slug) return base || '/';
@@ -38,7 +44,7 @@ export function parseSitePath(pathname) {
   }
   if (rest === '/') return { lang, slug: '' };
   const slug = rest.slice(1);
-  if (SERVICE_SLUGS.includes(slug)) return { lang, slug };
+  if (PAGE_SLUGS.includes(slug)) return { lang, slug };
   // Store pages: /store and /store/<system> (head tags come from the store page itself)
   if (slug === 'store' || slug.startsWith('store/')) return { lang, slug, store: true };
   return null;

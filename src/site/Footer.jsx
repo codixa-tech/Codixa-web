@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PAGES } from '../seo/pages.js';
-import { SERVICE_SLUGS, pathFor } from '../seo/config.js';
+import { SERVICE_SLUGS, SLA_SLUG, pathFor } from '../seo/config.js';
 import SocialIcon from '../components/SocialIcons.jsx';
 import { Wordmark } from '../components/Logo.jsx';
 import { useI18n } from '../i18n/I18nProvider.jsx';
@@ -25,6 +25,7 @@ export default function Footer() {
               {PAGES[s][lang].crumb}
             </Link>
           ))}
+          <Link to={pathFor(lang, SLA_SLUG)}>{PAGES.sla[lang].crumb}</Link>
           {['work', 'about', 'contact'].map((id) => (
             <Link key={id} to={{ pathname: home, hash: `#${id}` }}>
               {t(`nav.${id}`)}

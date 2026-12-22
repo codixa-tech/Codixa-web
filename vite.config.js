@@ -18,9 +18,9 @@ function seoPages() {
       outDir = path.resolve(c.root, c.build.outDir);
     },
     async closeBundle() {
-      const { SITE_URL, SERVICE_SLUGS, pathFor, absUrl } = await import('./src/seo/config.js');
+      const { SITE_URL, PAGE_SLUGS, SLA_SLUG, pathFor, absUrl } = await import('./src/seo/config.js');
       const { headFor } = await import('./src/seo/head.js');
-      const { homeShell, serviceShell } = await import('./src/seo/shell.js');
+      const { homeShell, serviceShell, slaShell } = await import('./src/seo/shell.js');
       const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
       const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -34,7 +34,7 @@ function seoPages() {
           ...Object.entries(h.og).map(([k, v]) => (k.startsWith('og:') ? `<meta property="${k}" content="${esc(v)}" data-seo>` : `<meta name="${k}" content="${esc(v)}" data-seo>`)),
           `<script type="application/ld+json" data-seo>${JSON.stringify(h.jsonld).replace(/</g, '\\u003c')}</script>`,
         ].join('\n    ');
-        const shell = slug ? serviceShell(lang, slug) : homeShell(lang);
+        const shell = !slug ? homeShell(lang) : slug === SLA_SLUG ? slaShell(lang) : serviceShell(lang, slug);
         return template
           .replace(/<html[^>]*>/, `<html lang="${h.lang}" dir="${h.dir}">`)
           .replace(/<title>[\s\S]*?<\/title>/, '')
@@ -45,7 +45,7 @@ function seoPages() {
 
       const pages = [];
       for (const lang of ['ar', 'en']) {
-        for (const slug of ['', ...SERVICE_SLUGS]) {
+        for (const slug of PAGE_SLUGS) {
           const route = pathFor(lang, slug);
           const file = route === '/' ? path.join(outDir, 'index.html') : path.join(outDir, route.slice(1), 'index.html');
           fs.mkdirSync(path.dirname(file), { recursive: true });

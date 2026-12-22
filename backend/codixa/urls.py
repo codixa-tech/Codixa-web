@@ -11,6 +11,7 @@ admin.site.site_title = "Codixa"
 urlpatterns = [
     path("api/", include("core.urls")),
     path("api/", include("store.urls")),
+    path("api/", include("support.urls")),
     path("api/", include("analytics.urls")),
     path(settings.ADMIN_URL, admin.site.urls),
     path("", include("connector.urls")),

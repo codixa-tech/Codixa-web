@@ -52,14 +52,20 @@ def notify_new_message(msg: ContactMessage) -> EmailOutbox | None:
     subject = (
         f"طلب حجز جديد: {msg.system_title} — {msg.name}" if is_order else f"رسالة جديدة من الموقع — {msg.name}"
     )
-    out = EmailOutbox.objects.create(
+    return queue(
         to=to,
         reply_to=msg.email,
-        subject=subject[:250],
+        subject=subject,
         text=render_to_string("core/email/new_message.txt", ctx),
         html=render_to_string("core/email/new_message.html", ctx),
         message=msg,
     )
+
+
+def queue(*, to: str, subject: str, text: str, html: str = "", reply_to: str = "", message=None) -> EmailOutbox:
+    """Store an e-mail in the outbox and send it in the background once the transaction commits."""
+    subject = " ".join(subject.split())[:250]  # a line break in a subject makes the mail unsendable
+    out = EmailOutbox.objects.create(to=to, reply_to=reply_to, subject=subject, text=text, html=html, message=message)
     if settings.EMAIL_SEND_INLINE:
         transaction.on_commit(lambda: _send_in_background(out.pk))
     return out

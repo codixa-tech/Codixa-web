@@ -2,7 +2,11 @@
 // Titles stay under ~60 characters and descriptions under ~155 so Google shows them in full.
 // Everything here is rendered visibly on the page (never hidden keyword text).
 
+import { SLA } from '../content/sla.js';
+
 export const PAGES = {
+  sla: SLA,
+
   home: {
     ar: {
       title: 'كوديكسا | شركة برمجة وتطوير أنظمة وتطبيقات و ERP في مصر',

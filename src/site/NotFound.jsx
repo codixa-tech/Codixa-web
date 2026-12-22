@@ -8,7 +8,7 @@ import { CATEGORY_MAP } from '../config/categories.js';
 import { Wordmark, C_PATH, DIAMOND_PATH, MARK_VIEWBOX } from '../components/Logo.jsx';
 import { Img } from '../components/Media.jsx';
 import CategoryIcon from '../components/CategoryIcon.jsx';
-import { SERVICE_SLUGS, pathFor } from '../seo/config.js';
+import { SERVICE_SLUGS, SLA_SLUG, pathFor } from '../seo/config.js';
 import { PAGES } from '../seo/pages.js';
 import './notfound.css';
 
@@ -125,7 +125,7 @@ export default function NotFound() {
         <nav className="nf__popular" aria-label={t('notFound.popular')}>
           <p>{t('notFound.popular')}</p>
           <ul>
-            {SERVICE_SLUGS.map((s) => (
+            {[...SERVICE_SLUGS, SLA_SLUG].map((s) => (
               <li key={s}>
                 <Link to={pathFor(lang, s)}>{PAGES[s][lang].crumb}</Link>
               </li>

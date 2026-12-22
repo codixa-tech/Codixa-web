@@ -1,0 +1,17 @@
+.pmark {
+  display: inline-flex;
+  gap: 0.36em;
+  flex: none;
+  padding-inline: 0.14em;
+}
+.pmark i {
+  width: 0.56em;
+  height: 0.56em;
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  opacity: 0.45;
+}
+.pmark i.is-on {
+  background: currentColor;
+  opacity: 1;
+}

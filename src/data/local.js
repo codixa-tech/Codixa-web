@@ -15,6 +15,7 @@
 
 import { SEED } from './seed.js';
 import { forgetMedia, mediaStore } from './idb.js';
+import { deadlines } from '../lib/sla.js';
 import { CATEGORY_MAP } from '../config/categories.js';
 
 const KEY = 'codixa.db.v2';
@@ -251,6 +252,36 @@ export const api = {
       const db = load();
       db.messages = db.messages.filter((x) => x.id !== id);
       persist();
+    },
+  },
+
+  // Demo tickets: registering and tracking work in this browser; managing them needs the Django server.
+  tickets: {
+    available: false,
+    calendar: async () => ({ holidays: [] }),
+    async create({ email, phone, subject, priority }) {
+      const db = load();
+      db.tickets ||= [];
+      const now = Date.now();
+      const due = deadlines(now, priority);
+      const row = {
+        number: `SLA-${new Date().getFullYear()}-${String(db.tickets.length + 1).padStart(4, '0')}`,
+        status: 'new',
+        priority,
+        subject,
+        note: '',
+        finalFixDate: null,
+        createdAt: new Date(now).toISOString(),
+        clock: { responseDue: new Date(due.response).toISOString(), resolveDue: new Date(due.resolve).toISOString(), respondedAt: null, fixedAt: null, responseState: 'pending', resolveState: 'pending' },
+      };
+      db.tickets.push({ ...row, contact: [email.toLowerCase(), phone] });
+      persist();
+      return delay(row);
+    },
+    async track(number, contact) {
+      const hit = (load().tickets || []).find((x) => x.number === number.toUpperCase() && x.contact.includes(contact.toLowerCase()));
+      if (!hit) throw Object.assign(new Error('not_found'), { status: 404 });
+      return delay(hit);
     },
   },
 

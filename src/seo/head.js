@@ -118,7 +118,7 @@ function jsonLdFor(lang, slug, settings) {
         { '@type': 'ListItem', position: 2, name: p.crumb, item: url },
       ],
     });
-    const service = {
+    const service = p.offers && {
       '@type': 'Service',
       name: p.crumb,
       serviceType: PAGES[slug].serviceType,
@@ -132,7 +132,7 @@ function jsonLdFor(lang, slug, settings) {
         itemListElement: p.offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.t, description: o.d } })),
       },
     };
-    graph.push(service);
+    if (service) graph.push(service);
     if (slug === 'training') {
       p.offers.slice(0, 5).forEach((o) =>
         graph.push({

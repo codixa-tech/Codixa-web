@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Route, Routes, Link, useNavigate, Navigate } from 'react-router-dom';
-import { LayoutGrid, FolderKanban, Wallet, Users, Inbox, ExternalLink, LogOut, Menu, X, Plus, Globe2, DatabaseBackup, Plug, ShoppingBag, BarChart3 } from 'lucide-react';
+import { LayoutGrid, FolderKanban, Wallet, Users, Inbox, ExternalLink, LogOut, Menu, X, Plus, Globe2, DatabaseBackup, Plug, ShoppingBag, BarChart3, LifeBuoy } from 'lucide-react';
 import { Wordmark } from '../components/Logo.jsx';
 import { useI18n } from '../i18n/I18nProvider.jsx';
 import { useData } from '../lib/useData.js';
@@ -13,6 +13,7 @@ import ProjectEditor from './ProjectEditor.jsx';
 import Payments from './Payments.jsx';
 import Clients from './Clients.jsx';
 import Messages from './Messages.jsx';
+import Tickets from './Tickets.jsx';
 import Settings from './Settings.jsx';
 import Connector from './Connector.jsx';
 import SiteSettings from './SiteSettings.jsx';
@@ -68,6 +69,7 @@ function Shell({ onLogout }) {
     { to: 'payments', icon: Wallet, label: t('dash.nav.payments') },
     { to: 'clients', icon: Users, label: t('dash.nav.clients') },
     { to: 'messages', icon: Inbox, label: t('dash.nav.messages'), badge: stats?.unread },
+    ...(api.tickets.available ? [{ to: 'tickets', icon: LifeBuoy, label: t('dash.nav.tickets'), badge: stats?.openTickets }] : []),
     { to: 'site', icon: Globe2, label: t('dash.nav.siteSettings') },
     { to: 'connector', icon: Plug, label: t('dash.nav.connector') },
     { to: 'settings', icon: DatabaseBackup, label: t('dash.nav.settings') },
@@ -132,6 +134,7 @@ function Shell({ onLogout }) {
             <Route path="payments" element={<Payments />} />
             <Route path="clients" element={<Clients />} />
             <Route path="messages" element={<Messages />} />
+            {api.tickets.available && <Route path="tickets" element={<Tickets />} />}
             <Route path="site" element={<SiteSettings />} />
             <Route path="connector" element={<Connector />} />
             <Route path="settings" element={<Settings />} />

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{{ title }}</title></head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:Tahoma,'Segoe UI',Arial,sans-serif;color:#0f172a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:24px 12px;"><tr><td align="center">
+  <table role="presentation" dir="{{ dir }}" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+    <tr><td style="background:#2563eb;padding:18px 24px;color:#ffffff;font-size:18px;font-weight:bold;" dir="ltr" align="left">Codixa</td></tr>
+    <tr><td style="padding:24px;">
+      <h1 style="margin:0 0 16px;font-size:20px;line-height:1.4;">{{ title }}</h1>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+        {% for k, v in rows %}<tr><td style="padding:8px 0;color:#64748b;width:45%;border-bottom:1px solid #f1f5f9;">{{ k }}</td><td style="padding:8px 0;font-weight:bold;border-bottom:1px solid #f1f5f9;"><bdi>{{ v }}</bdi></td></tr>
+        {% endfor %}
+      </table>
+      {% if note %}<div style="margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:14px;line-height:1.7;white-space:pre-wrap;" dir="auto">{{ note }}</div>{% endif %}
+      <p style="margin:20px 0 0;"><a href="{{ url }}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:11px 18px;border-radius:9px;">{{ button }}</a></p>
+      {% if foot %}<p style="margin:20px 0 0;color:#64748b;font-size:12px;line-height:1.7;">{{ foot }}</p>{% endif %}
+    </td></tr>
+  </table>
+</td></tr></table>
+</body>
+</html>

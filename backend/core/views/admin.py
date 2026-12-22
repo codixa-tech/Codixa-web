@@ -28,6 +28,8 @@ from ..services import videos as video_service
 from ..services.finance import with_money
 from ..services.contracts import draft_for
 from ..services.numbering import next_contract_number
+from support.models import Holiday, Ticket
+from support.serializers import ticket_admin
 
 
 def _project_qs():
@@ -288,6 +290,7 @@ def stats_overview(request):
             "total": len(projects),
             "attention": attention[:6],
             "unread": ContactMessage.objects.filter(is_read=False).count(),
+            "openTickets": Ticket.objects.exclude(status__in=Ticket.DONE).count(),
         }
     )
 
@@ -295,12 +298,15 @@ def stats_overview(request):
 @api_view(["GET"])
 def backup_export(request):
     """JSON export of all records (media files stay on the server)."""
+    holidays = Holiday.dates()
     data = {
         "projects": [project_admin_dict(p, request) for p in _project_qs()],
         "clients": ClientSerializer(Client.objects.all(), many=True).data,
         "payments": PaymentSerializer(Payment.objects.select_related("project", "project__client"), many=True).data,
         "contracts": ContractSerializer(Contract.objects.select_related("project"), many=True, context={"request": request}).data,
         "messages": MessageSerializer(ContactMessage.objects.all(), many=True).data,
+        "tickets": [ticket_admin(t, holidays) for t in Ticket.objects.all()],
+        "holidays": sorted(d.isoformat() for d in holidays),
         "settings": settings_admin_dict(SiteSettings.load(), request),
     }
     return Response({"app": "codixa", "version": 2, "exportedAt": timezone.now().isoformat(), "data": data})

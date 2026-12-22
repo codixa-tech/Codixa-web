@@ -10,6 +10,7 @@ import OfflineScreen from './components/OfflineScreen.jsx';
 // The dashboard is a separate chunk: visitors of the public site never download it.
 const DashboardApp = lazy(() => import('./dashboard/DashboardApp.jsx'));
 const StorePage = lazy(() => import('./site/StorePage.jsx'));
+const SlaPage = lazy(() => import('./site/SlaPage.jsx'));
 const SystemPage = lazy(() => import('./site/SystemPage.jsx'));
 
 export default function App() {
@@ -29,6 +30,8 @@ export default function App() {
       <Route path="/en/store/:slug" element={lazyPage(<SystemRoute lang="en" />)} />
       <Route path="/" element={<SitePage lang="ar" />} />
       <Route path="/en" element={<SitePage lang="en" />} />
+      <Route path="/sla" element={lazyPage(<SlaPage lang="ar" />)} />
+      <Route path="/en/sla" element={lazyPage(<SlaPage lang="en" />)} />
       <Route path="/:slug" element={<ServiceRoute lang="ar" />} />
       <Route path="/en/:slug" element={<ServiceRoute lang="en" />} />
       <Route

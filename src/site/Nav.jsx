@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { parseSitePath, pathFor } from '../seo/config.js';
-import { Menu, X } from 'lucide-react';
+import { SLA_SLUG, parseSitePath, pathFor } from '../seo/config.js';
+import { Headset, Menu, X } from 'lucide-react';
 import { Wordmark } from '../components/Logo.jsx';
 import { useI18n } from '../i18n/I18nProvider.jsx';
 
@@ -14,6 +14,8 @@ export default function Nav() {
   const home = pathFor(lang);
   const onHome = loc.pathname.replace(/\/+$/, '') === home.replace(/\/+$/, '') || (home === '/' && loc.pathname === '/');
   const onStore = /^(\/en)?\/store(\/|$)/.test(loc.pathname);
+  const support = pathFor(lang, SLA_SLUG);
+  const onSupport = loc.pathname.replace(/\/+$/, '') === support;
   const SecLink = (props) => <SectionLink onHome={onHome} home={home} {...props} />;
   // Language switch moves between /page and /en/page so each language keeps its own URL.
   const switchLang = () => {
@@ -71,6 +73,9 @@ export default function Nav() {
           </Link>
         </nav>
         <div className="nav__end">
+          <Link to={support} className="nav__support" aria-label={t('nav.support')} title={t('nav.support')} aria-current={onSupport ? 'page' : undefined} onClick={() => setOpen(false)}>
+            <Headset size={21} aria-hidden="true" />
+          </Link>
           <button className="nav__lang" onClick={switchLang} aria-label={t('langSwitchLabel')} lang={lang === 'ar' ? 'en' : 'ar'}>
             {t('langSwitch')}
           </button>
@@ -91,6 +96,9 @@ export default function Nav() {
           ))}
           <Link to={pathFor(lang, 'store')} style={{ '--i': LINKS.length }} onClick={() => setOpen(false)}>
             {t('nav.store')}
+          </Link>
+          <Link to={support} className="nav__sheet-support" style={{ '--i': LINKS.length + 1 }} onClick={() => setOpen(false)}>
+            {t('nav.support')} <Headset size={28} aria-hidden="true" />
           </Link>
         </nav>
         <SecLink id="contact" className="btn nav__sheet-cta" onClick={() => setOpen(false)}>

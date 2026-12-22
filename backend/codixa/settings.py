@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "core",
     "store",
+    "support",
     "analytics",
     "connector",
 ]
@@ -195,7 +196,7 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"]
     + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
-    "DEFAULT_THROTTLE_RATES": {"contact": "5/hour", "order": "6/hour", "login": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"contact": "5/hour", "order": "6/hour", "login": "10/min", "ticket": "10/hour", "ticket_track": "40/hour"},
     "EXCEPTION_HANDLER": "core.exceptions.api_exception_handler",
 }
 

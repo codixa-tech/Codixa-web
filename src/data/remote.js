@@ -141,6 +141,20 @@ export const api = {
     markRead: (id) => mutate(http(`/messages/${id}/`, { method: 'PATCH', body: { read: true } })),
     remove: (id) => mutate(http(`/messages/${id}/`, { method: 'DELETE' })),
   },
+  tickets: {
+    available: true,
+    calendar: () => http('/public/sla/', { auth: false }),
+    create: (data) => http('/public/tickets/', { method: 'POST', body: data, auth: false }),
+    track: (number, contact) => http('/public/tickets/track/', { method: 'POST', body: { number, contact }, auth: false }),
+    list: (f = {}) => http(`/tickets/${qs(f)}`),
+    update: (id, data) => mutate(http(`/tickets/${id}/`, { method: 'PATCH', body: data })),
+    remove: (id) => mutate(http(`/tickets/${id}/`, { method: 'DELETE' })),
+    holidays: {
+      list: () => http('/holidays/'),
+      add: (data) => mutate(http('/holidays/', { method: 'POST', body: data })),
+      remove: (id) => mutate(http(`/holidays/${id}/`, { method: 'DELETE' })),
+    },
+  },
   contracts: {
     list: (f = {}) => http(`/contracts/${qs(f)}`),
     draft: (projectId) => http(`/contracts/draft/${qs({ projectId })}`),
